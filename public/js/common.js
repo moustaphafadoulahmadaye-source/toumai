@@ -58,6 +58,14 @@ function addToCart(id, qty = 1){
   cart[id] = (cart[id] || 0) + qty;
   saveCart(cart);
   updateCartBadge();
+  if (typeof window.showAppToast === 'function') {
+    const lang = getLang();
+    const label = lang === 'en' ? 'Added to cart' : lang === 'ar' ? 'تمت الإضافة إلى السلة' : 'Ajouté au panier';
+    const view = lang === 'en' ? 'View' : lang === 'ar' ? 'عرض' : 'Voir';
+    window.showAppToast(label, view, () => {
+      window.location.href = 'panier.html';
+    });
+  }
 }
 function setQty(id, qty){
   const cart = getCart();

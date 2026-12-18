@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Hors ligne — Boutique Toumaï</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" href="/images/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/images/icons/icon-180.png">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .offline-wrap {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: var(--paper, #ffffff);
+    color: var(--ink, #000000);
+    text-align: center;
+  }
+  .offline-card {
+    max-width: 420px;
+    width: 100%;
+    padding: 40px 28px;
+    border: 1px solid var(--line, #e5e5e5);
+    border-radius: 24px;
+    background: var(--card, #ffffff);
+  }
+  .offline-logo {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--ink, #000);
+    margin: 0 auto 20px;
+    display: block;
+  }
+  .offline-badge {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: var(--line, #e5e5e5);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .offline-card h1 {
+    font-size: 1.5rem;
+    margin-bottom: 12px;
+  }
+  .offline-card p {
+    color: var(--text-secondary, #666666);
+    font-size: 0.95rem;
+    line-height: 1.55;
+    margin-bottom: 24px;
+  }
+  .offline-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .offline-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 20px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    border: 1px solid var(--ink, #000);
+    background: var(--ink, #000);
+    color: var(--paper, #fff);
+    text-decoration: none;
+  }
+  .offline-btn.secondary {
+    background: transparent;
+    color: var(--ink, #000);
+  }
+</style>
+</head>
+<body>
+  <main class="offline-wrap">
+    <div class="offline-card">
+      <img src="/images/icons/icon-192.png" alt="Boutique Toumaï" class="offline-logo">
+      <span class="offline-badge" id="offBadge">Mode hors ligne</span>
+      <h1 id="offTitle">Connexion interrompue</h1>
+      <p id="offDesc">Vous semblez être hors connexion. Vérifiez votre réseau Internet pour retrouver tout le catalogue et passer commande.</p>
+      <div class="offline-actions">
+        <button type="button" class="offline-btn" onclick="window.location.reload()" id="offRetry">Réessayer</button>
+        <a href="/index.html" class="offline-btn secondary" id="offHome">Retour à l'accueil</a>
+      </div>
+    </div>
+  </main>
+  <script>
+    (function() {
+      const theme = localStorage.getItem('kolo_theme') || 'light';
+      document.documentElement.setAttribute('data-theme', theme);
+      const lang = localStorage.getItem('kolo_lang') || 'fr';
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      const copy = {
+        en: { badge: 'Offline Mode', title: 'Connection lost', desc: 'You appear to be offline. Check your Internet connection to browse the full catalog and place orders.', retry: 'Try again', home: 'Back to home' },
+        ar: { badge: 'وضع عدم الاتصال', title: 'انقطع الاتصال', desc: 'يبدو أنك غير متصل بالإنترنت. تحقق من الشبكة لتصفح الكتالوج الكامل وإتمام الطلبات.', retry: 'إعادة المحاولة', home: 'العودة للرئيسية' }
+      };
+      if (copy[lang]) {
+        document.getElementById('offBadge').textContent = copy[lang].badge;
+        document.getElementById('offTitle').textContent = copy[lang].title;
+        document.getElementById('offDesc').textContent = copy[lang].desc;
+        document.getElementById('offRetry').textContent = copy[lang].retry;
+        document.getElementById('offHome').textContent = copy[lang].home;
+      }
+      window.addEventListener('online', () => window.location.reload());
+    })();
+  </script>
+</body>
+</html>
